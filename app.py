@@ -19,7 +19,7 @@ def login():
         password = request.form.get('password')
 
         connection = get_database_connection()
-        cursor = connection.cursor(dictionary=True)
+        cursor = connection.cursor(dictionary=True, buffered=True)
 
         cursor.execute("""
             SELECT user_id, username, full_name
@@ -54,7 +54,7 @@ def logout():
     return redirect('/login')
 
 
-# Home Page / Dashboard
+# Dashboard
 @app.route('/')
 @app.route('/dashboard')
 def home():
@@ -155,7 +155,6 @@ def add_students():
         ))
 
         connection.commit()
-
         cursor.close()
         connection.close()
 
@@ -203,7 +202,6 @@ def edit_student(student_id):
         ))
 
         connection.commit()
-
         cursor.close()
         connection.close()
 
@@ -283,7 +281,6 @@ def attendance():
         ))
 
         connection.commit()
-
         cursor.close()
         connection.close()
 
@@ -430,7 +427,6 @@ def add_task():
         ))
 
         connection.commit()
-
         cursor.close()
         connection.close()
 
