@@ -7,7 +7,10 @@ def get_database_connection():
         password="kTcd6jgJ2yuT0pqC",
         database="annada_student_task_manager",
         port=4000,
-        ssl_verify_cert=True
+        ssl_disabled=False,
+        ssl_verify_cert=False
     )
+
     return connection
+
 
